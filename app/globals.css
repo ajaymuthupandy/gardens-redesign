@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@theme {
+  --color-sage: #99b29a;
+  --color-sage-deep: #5f7a61;
+  --color-cream: #e0dfd0;
+  --color-linen: #f4efe7;
+  --color-stone: #e6e2dc;
+  --color-ink: #332f2b;
+  --color-night: #1c1c1c;
+  --color-muted: #5e5852;
+  --color-clay: #b59a78;
+
+  --font-serif: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+  --font-sans: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nav-h: 72px;
+  --margin: 5vw;
+  --gutter: clamp(16px, 1.7vw, 24px);
+  /* Section rhythm: a little air between chapters, never empty screens. */
+  --section: clamp(80px, 9vw, 140px);
+  /* Every chapter is one frame under the nav; this is the air inside it. */
+  --frame: calc(100svh - var(--nav-h));
+  --frame-pad: clamp(28px, 5.5svh, 64px);
+  /* A little air under every chapter */
+  --breath: clamp(28px, 4.5svh, 56px);
+
+  /* The five type steps */
+  --t-display: clamp(40px, 5vw, 76px);
+  --t-heading: clamp(26px, 2.5vw, 36px);
+  --t-lead: clamp(18px, 1.4vw, 21px);
+  --t-body: 17px;
+  --t-small: 14px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-night);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
+#top {
+  scroll-margin-top: 0;
+}
+
+main > section + section,
+footer {
+  margin-top: var(--breath);
+}
+
+::selection {
+  background: var(--color-sage);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage-deep);
+  outline-offset: 3px;
+}
+
+@utility px-site {
+  padding-inline: var(--margin);
+}
+@utility py-section {
+  padding-block: var(--section);
+}
+@utility h-frame {
+  height: var(--frame);
+  min-height: 560px;
+}
+@utility min-h-frame {
+  min-height: var(--frame);
+}
+@utility py-frame {
+  padding-block: var(--frame-pad);
+}
+/* Paper grain for the light grounds */
+@utility paper {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.18 0 0 0 0 0.13 0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@utility t-display {
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+@utility t-heading {
+  font-size: var(--t-heading);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+@utility t-lead {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+@utility t-body {
+  font-size: var(--t-body);
+  line-height: 1.55;
+}
+@utility t-small {
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 50px;
+    padding-inline: 1.6rem;
+    border-radius: 999px;
+    font-size: var(--t-small);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.4s var(--ease-calm),
+      color 0.4s var(--ease-calm);
+  }
+  .btn-sage {
+    background: var(--color-sage);
+    color: var(--color-night);
+  }
+  .btn-sage:hover {
+    background: var(--color-sage-deep);
+    color: var(--color-linen);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-linen);
+  }
+  .btn-ink:hover {
+    background: var(--color-night);
+  }
+  .btn-linen {
+    background: var(--color-linen);
+    color: var(--color-ink);
+  }
+  .btn-linen:hover {
+    background: var(--color-cream);
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.35s var(--ease-calm), color 0.35s var(--ease-calm);
+  }
+  .link:hover,
+  .link[aria-current="true"] {
+    text-decoration-color: currentColor;
+  }
+/* A caption trailed by a short drawn line */
+  .caption-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .caption-rule::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: clamp(56px, 6vw, 110px);
+    background: currentColor;
+    opacity: 0.45;
+  }
+  .link-on {
+    text-decoration-line: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+  }
+}
+
+/* The villa's pin on the area map */
+@keyframes pin-pulse {
+  from {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+.pin-ring {
+  animation: pin-pulse 2.4s var(--ease-calm) infinite;
+}
+
+/* Split-text mask */
+.split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
